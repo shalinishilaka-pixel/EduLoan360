@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Loan and Scholarship Summary">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={summary.data}>
+                <p>Applications: {summary.data.total}</p>
+                <p>Requested: <lightning-formatted-number value={summary.data.requested} format-style="currency" currency-code="INR"></lightning-formatted-number></p>
+                <p>Scholarships: <lightning-formatted-number value={summary.data.scholarships} format-style="currency" currency-code="INR"></lightning-formatted-number></p>
+                <template for:each={bars} for:item="bar">
+                    <lightning-progress-bar key={bar.name} value={bar.percent}></lightning-progress-bar>
+                    <p key={bar.name}>{bar.name}: {bar.count}</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

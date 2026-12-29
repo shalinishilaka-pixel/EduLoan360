@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="EduLoan360">
+        <p class="slds-p-horizontal_medium slds-text-color_error">{error}</p>
+        <template lwc:if={loans.data}>
+            <lightning-datatable key-field="Id" data={loans.data} columns={columns}
+                onrowaction={handleAction} hide-checkbox-column></lightning-datatable>
+        </template>
+    </lightning-card>
+</template>
